@@ -31,14 +31,6 @@ function toggleDecision(i, newDecision) {
     }
 }
 
-document.querySelectorAll(".card").forEach(card => {
-    card.classList.add("gap-5"); // সঠিকভাবে pb-5 যোগ করা হলো
-    document.getElementById("cardItem").appendChild(card);
-});
-
-
-
-// Loop through all job cards (1 to 8)
 for (let i = 1; i <= 8; i++) {
     const interestBtn = document.getElementById(`interview_btn-${i}`);
     const rejectBtn = document.getElementById(`rejected_btn-${i}`);
@@ -47,11 +39,19 @@ for (let i = 1; i <= 8; i++) {
         interestBtn.addEventListener("click", function () {
             const card = document.getElementById(`job-card-${i}`);
             const target = document.getElementById("add-card-1");
+            const emptyMessage = target.querySelector(".empty-message");
 
             if (card && target) {
-                card.classList.add("my-5"); // Interview section এও pb-5
+                card.classList.add("my-5");
                 target.appendChild(card);
+                if (emptyMessage) {
+                    emptyMessage.style.display = "none";
+                }
             }
+            else{
+                    emptyMessage.style.display = "block";
+                }
+
 
             toggleDecision(i, "INTEREST");
         });
@@ -61,10 +61,14 @@ for (let i = 1; i <= 8; i++) {
         rejectBtn.addEventListener("click", function () {
             const card = document.getElementById(`job-card-${i}`);
             const target = document.getElementById("add-card-2");
+            const emptyMessage = target.querySelector(".empty-message");
 
             if (card && target) {
-                card.classList.add("my-5"); // Rejected section এও pb-5
+                card.classList.add("my-5");
                 target.appendChild(card);
+                if (emptyMessage) {
+                    emptyMessage.style.display = "none";
+                }
             }
 
             toggleDecision(i, "REJECTED");
@@ -72,7 +76,6 @@ for (let i = 1; i <= 8; i++) {
     }
 }
 
-// Remove button logic
 for (let i = 1; i <= 8; i++) {
     const removeButton = document.getElementById(`remove-card-${i}`);
     const totalCount1 = document.getElementById("total-count-1");
