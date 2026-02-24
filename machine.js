@@ -3,12 +3,9 @@ function toggleDecision(i, newDecision) {
     const disition = document.getElementById(`disition-${i}`);
     const interviewCount = document.getElementById("interview-count");
     const rejectedCount = document.getElementById("rejected-count");
-    const card = document.getElementById(`job-card-${i}`); // card reference
 
-    // Get the previous decision (INTEREST or REJECTED)
     const prevDecision = disition ? disition.innerText : null;
 
-    // Decrease count based on previous decision
     if (prevDecision === "INTEREST" && interviewCount) {
         interviewCount.innerText = Number(interviewCount.innerText) - 1;
     }
@@ -16,60 +13,60 @@ function toggleDecision(i, newDecision) {
         rejectedCount.innerText = Number(rejectedCount.innerText) - 1;
     }
 
-    // Set the new decision text
     if (disition) disition.innerText = newDecision;
 
-    // Increase count based on new decision
     if (newDecision === "INTEREST" && interviewCount) {
         interviewCount.innerText = Number(interviewCount.innerText) + 1;
-
-        // Change background color to green
         if (disition) {
             disition.style.backgroundColor = "green";
-            disition.style.border = "none"
+            disition.style.border = "none";
         }
     }
     if (newDecision === "REJECTED" && rejectedCount) {
         rejectedCount.innerText = Number(rejectedCount.innerText) + 1;
-
-        // Change background color to red
         if (disition) {
-            disition.style.backgroundColor = "red"; 
-            disition.style.border = "none"
-
+            disition.style.backgroundColor = "red";
+            disition.style.border = "none";
         }
     }
 }
+
+document.querySelectorAll(".card").forEach(card => {
+    card.classList.add("gap-5"); // সঠিকভাবে pb-5 যোগ করা হলো
+    document.getElementById("cardItem").appendChild(card);
+});
+
+
 
 // Loop through all job cards (1 to 8)
 for (let i = 1; i <= 8; i++) {
     const interestBtn = document.getElementById(`interview_btn-${i}`);
     const rejectBtn = document.getElementById(`rejected_btn-${i}`);
 
-    // INTEREST button click event
     if (interestBtn) {
         interestBtn.addEventListener("click", function () {
             const card = document.getElementById(`job-card-${i}`);
-            const target = document.getElementById("add-card");
+            const target = document.getElementById("add-card-1");
 
-            // Move card to target container
-            if (card && target) target.appendChild(card);
+            if (card && target) {
+                card.classList.add("my-5"); // Interview section এও pb-5
+                target.appendChild(card);
+            }
 
-            // Apply toggle logic with INTEREST
             toggleDecision(i, "INTEREST");
         });
     }
 
-    // REJECT button click event
     if (rejectBtn) {
         rejectBtn.addEventListener("click", function () {
             const card = document.getElementById(`job-card-${i}`);
-            const target = document.getElementById("add-card");
+            const target = document.getElementById("add-card-2");
 
-            // Move card to target container
-            if (card && target) target.appendChild(card);
+            if (card && target) {
+                card.classList.add("my-5"); // Rejected section এও pb-5
+                target.appendChild(card);
+            }
 
-            // Apply toggle logic with REJECTED
             toggleDecision(i, "REJECTED");
         });
     }
@@ -86,8 +83,6 @@ for (let i = 1; i <= 8; i++) {
             const card = document.getElementById(`job-card-${i}`);
             if (card) {
                 card.remove();
-
-                // Decrease total count when a card is removed
                 if (totalCount1 && totalCount2) {
                     totalCount1.innerText = Math.max(0, Number(totalCount1.innerText) - 1);
                     totalCount2.innerText = Math.max(0, Number(totalCount2.innerText) - 1);
@@ -96,3 +91,27 @@ for (let i = 1; i <= 8; i++) {
         });
     }
 }
+
+// Default: Show All section
+document.getElementById("cardItem").style.display = "block";
+document.getElementById("add-card-1").style.display = "none";
+document.getElementById("add-card-2").style.display = "none";
+
+// Tab switching
+document.getElementById("interview").addEventListener("click", function () {
+    document.getElementById("cardItem").style.display = "none";
+    document.getElementById("add-card-2").style.display = "none";
+    document.getElementById("add-card-1").style.display = "block";
+});
+
+document.getElementById("all").addEventListener("click", function () {
+    document.getElementById("cardItem").style.display = "block";
+    document.getElementById("add-card-1").style.display = "none";
+    document.getElementById("add-card-2").style.display = "none";
+});
+
+document.getElementById("Rejected").addEventListener("click", function () {
+    document.getElementById("cardItem").style.display = "none";
+    document.getElementById("add-card-1").style.display = "none";
+    document.getElementById("add-card-2").style.display = "block";
+});
